@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: restaurant-rms-api
+    runtime: python
+    buildCommand: "pip install -r requirements.txt && python migrations.py"
+    startCommand: "uvicorn backend.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: 3306
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: CORS_ORIGINS
+        value: "*"
+
